@@ -22,9 +22,11 @@ export async function getFeaturedPosts(): Promise<BlogPostsResponse> {
     cache: "no-store",
   });
 
-  if (!response.ok) {
-    throw new Error("Failed to fetch featured posts");
-  }
+ if (!response.ok) {
+  throw new Error(
+    `Failed to fetch featured posts: ${response.status} ${response.statusText}`
+  );
+}
 
   return response.json();
 }
