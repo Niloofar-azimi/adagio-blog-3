@@ -43,8 +43,7 @@ npm install
 
 در پوشه اصلی پروژه، فایل `.env.local` ایجاد کنید:
 
-```env
-API_URL=https://api.adagiostyle.ir
+
 ```
 
 در نهایت سرور توسعه را اجرا کنید:
@@ -59,7 +58,7 @@ http://localhost:3000
 
 ## 🔗 مستندات API
 
-[مشاهده مستندات API آداجیو](https://api.adagiostyle.ir/api/swagger/)
+[مشاهده مستندات API آداجیو]
 
 ## 👩‍💻 توسعه‌دهنده
 
