@@ -16,3 +16,27 @@ export interface BlogPostsResponse {
   previous: string | null;
   results: BlogPost[];
 }
+
+export interface BlogAuthor {
+  full_name: string;
+  avatar: string;
+}
+
+export interface BlogMetaTag {
+  title: string;
+  description: string;
+  canonical_url: string;
+  is_indexable: boolean;
+  og_title: string;
+  og_description: string;
+  og_image: string;
+  twitter_card: string;
+}
+
+export interface BlogPostDetail extends BlogPost {
+  content_html: string;
+  author: BlogAuthor;
+  allow_comments: boolean;
+  updated_at: string;
+  meta_tag?: BlogMetaTag;
+}

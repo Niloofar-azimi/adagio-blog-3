@@ -1,4 +1,9 @@
-import type { BlogPostsResponse } from "@/types/blog.b.ts";
+import type {
+  BlogPost,
+  BlogPostDetail,
+  BlogPostsResponse,
+} from "@/types/blog.b.ts";
+import { cacheLife } from "next/cache";
 
 const API_URL = process.env.API_URL;
 
@@ -56,6 +61,25 @@ export async function getMonthlyBestPosts(): Promise<BlogPostsResponse> {
 
   if (!response.ok) {
     throw new Error("Failed to fetch monthly best posts");
+  }
+
+  return response.json();
+}
+export async function getPostBySlug(
+  slug: string
+): Promise<BlogPostDetail> {
+  "use cache";
+
+  cacheLife({
+    revalidate: 28800,
+  });
+
+  const response = await fetch(
+    `${API_URL}/blog/posts/${encodeURIComponent(slug)}/`
+  );
+
+  if (!response.ok) {
+    throw new Error(`Failed to fetch blog post: ${response.status}`);
   }
 
   return response.json();
