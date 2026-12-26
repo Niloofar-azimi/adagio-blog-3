@@ -1,2 +1,27 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   Adagio Blog — color system
+   Every color used across the site is defined here (single source of truth).
+   Components must reference these custom properties instead of raw HEX values.
+   ========================================================================== */
+
+:root {
+  /* ── Palette ─────────────────────────────────────────────────────────── */
+  --color-primary: #CA6180; /* primary accent & interactive elements */
+  --color-secondary: #9ED3DC; /* secondary surfaces */
+  --color-background: #F7FFE0; /* main background */
+  --color-accent: #FCB7C7; /* soft accent (borders, highlights) */
+
+  /* ── Neutrals ────────────────────────────────────────────────────────── */
+  --color-text: #1E2A2F; /* dark neutral for readable text */
+  --color-text-muted: #4C5A60; /* muted / secondary text */
+  --color-surface-dark: var(--color-text); /* dark surfaces (footers) */
+}
+
+/* ── Base styles ────────────────────────────────────────────────────────── */
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+}

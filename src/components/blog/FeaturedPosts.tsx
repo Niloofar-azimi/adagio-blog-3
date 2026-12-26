@@ -7,7 +7,7 @@ export default async function FeaturedPosts() {
   return (
     <section className="mx-auto max-w-7xl px-4 py-10">
 
-      <h2 className="mb-8 text-2xl font-bold text-[#38291F]">
+      <h2 className="mb-8 text-2xl font-bold text-[var(--color-primary)]">
         Featured Posts
       </h2>
 

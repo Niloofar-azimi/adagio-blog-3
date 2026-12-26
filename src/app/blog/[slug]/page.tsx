@@ -2,6 +2,9 @@
 import type { Metadata } from "next";
 import { getPostBySlug } from "@/services/blogService";
 import { notFound } from "next/navigation";
+import { sanitizeHtmlContent } from "@/utils/sanitizeHtml";
+import ScrollToTopBottom from "@/components/blog/ScrollToTopBottom";
+import { Suspense } from "react";
 
 type BlogPostPageProps = {
   params: Promise<{
@@ -78,16 +81,17 @@ export default async function BlogDetailPage({
   } catch {
     notFound();
   }
+const sanitizedContent = sanitizeHtmlContent(post.content_html);
 
   return (
     <main
       dir="rtl"
-      className="min-h-screen bg-[#F1EDE5] py-12 text-[#29251F]"
+      className="min-h-screen bg-[var(--color-background)] py-12 text-[var(--color-text)]"
     >
       <article className="mx-auto max-w-5xl px-4 sm:px-6">
 
         {/* Breadcrumb */}
-        <nav className="mb-8 flex items-center gap-2 text-sm text-[#8A7966]">
+        <nav className="mb-8 flex items-center gap-2 text-sm text-[var(--color-text-muted)]">
           <span>آداجیو</span>
           <span>/</span>
           <span>مجله</span>
@@ -102,10 +106,10 @@ export default async function BlogDetailPage({
             {post.title}
           </h1>
 
-          <div className="flex flex-wrap items-center gap-4 text-sm text-[#817565]">
+          <div className="flex flex-wrap items-center gap-4 text-sm text-[var(--color-text-muted)]">
 
             {post.author?.full_name && (
-              <span className="font-semibold text-[#514638]">
+              <span className="font-semibold text-[var(--color-text)]">
                 {post.author.full_name}
               </span>
             )}
@@ -135,18 +139,22 @@ export default async function BlogDetailPage({
         )}
 
         {/* Article Content */}
-        <div className="rounded-2xl border border-[#DED5C8] bg-[#FAF8F3] p-5 shadow-sm sm:p-10">
+        <div className="rounded-2xl border border-[var(--color-accent)] bg-[var(--color-background)] p-5 shadow-sm sm:p-10">
 
           <div
             className="
               article-content
-              text-base leading-9 text-[#39332B]
-              [&_h2]:mb-5 [&_h2]:mt-10 [&_h2]:text-2xl
-              [&_h2]:font-bold [&_h2]:text-[#29251F]
-              [&_h3]:mb-4 [&_h3]:mt-8 [&_h3]:text-xl
-              [&_h3]:font-bold
+              text-base leading-9 text-[var(--color-text)]
+              [&_h1]:mb-6 [&_h1]:mt-12 [&_h1]:text-3xl
+[&_h1]:font-bold [&_h1]:!text-gray-600
+
+[&_h2]:mb-5 [&_h2]:mt-10 [&_h2]:text-2xl
+[&_h2]:font-bold [&_h2]:!text-gray-600
+
+[&_h3]:mb-4 [&_h3]:mt-8 [&_h3]:text-xl
+[&_h3]:font-bold [&_h3]:!text-gray-600
               [&_p]:mb-6
-              [&_a]:text-[#92734F] [&_a]:underline
+              [&_a]:text-[var(--color-primary)] [&_a]:underline
               [&_img]:my-8 [&_img]:h-auto [&_img]:max-w-full
               [&_img]:rounded-xl
               [&_ul]:mb-6 [&_ul]:list-disc
@@ -156,27 +164,28 @@ export default async function BlogDetailPage({
               [&_li]:mb-2
               [&_blockquote]:my-8
               [&_blockquote]:border-r-4
-              [&_blockquote]:border-[#B69B79]
-              [&_blockquote]:bg-[#F1EDE5]
+              [&_blockquote]:border-[var(--color-primary)]
+              [&_blockquote]:bg-[var(--color-accent)]
               [&_blockquote]:p-5
               [&_strong]:font-bold
             "
-            dangerouslySetInnerHTML={{
-              __html: post.content_html,
-            }}
+      dangerouslySetInnerHTML={{
+  __html: sanitizedContent,
+}}
           />
 
         </div>
 
         {/* Footer */}
-        <footer className="mt-10 rounded-2xl bg-[#29251F] p-8 text-center text-[#F1EDE5]">
+        <footer className="mt-10 rounded-2xl bg-[var(--color-surface-dark)] p-8 text-center text-[var(--color-background)]">
           <p className="text-xl font-bold">ADAGIO.</p>
-          <p className="mt-3 text-sm text-[#C7BBA9]">
+          <p className="mt-3 text-sm text-[var(--color-secondary)]">
             A journal of music, fashion and culture.
           </p>
         </footer>
 
       </article>
+      <ScrollToTopBottom />
     </main>
   );
 }

@@ -9,7 +9,7 @@ type PostCardProps = {
 export default function PostCard({ post }: PostCardProps) {
   return (
     <Link href={`/blog/${post.slug}`} className="block">
-      <article className="overflow-hidden rounded-2xl border border-[#DED4C5] bg-[#F3EDE2] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+      <article className="overflow-hidden rounded-2xl border border-[var(--color-accent)] bg-[var(--color-secondary)] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[var(--color-primary)] hover:shadow-lg">
 
         <img
           src={post.featured_image}
@@ -18,11 +18,11 @@ export default function PostCard({ post }: PostCardProps) {
         />
 
         <div className="p-5 sm:p-6">
-          <h3 className="mb-3 text-lg font-bold leading-8 text-[#38291F]">
+          <h3 className="mb-3 text-lg font-bold leading-8 text-[var(--color-text)]">
             {post.title}
           </h3>
 
-          <p className="line-clamp-3 text-sm leading-7 text-[#79695B]">
+          <p className="line-clamp-3 text-sm leading-7 text-[var(--color-text)]">
             {post.excerpt}
           </p>
         </div>
