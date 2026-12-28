@@ -6,6 +6,7 @@ import CategoryPosts from "@/components/blog/CategoryPosts";
 import MonthlyBestPosts from "@/components/blog/MonthlyBestPosts";
 import BlogSectionSkeleton from "@/components/blog/BlogSectionSkeleton";
 
+
 export default function BlogPage() {
   return (
     <main>

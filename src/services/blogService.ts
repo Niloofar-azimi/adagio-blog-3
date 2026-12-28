@@ -65,17 +65,20 @@ export async function getMonthlyBestPosts(): Promise<BlogPostsResponse> {
 
   return response.json();
 }
+
 export async function getPostBySlug(
   slug: string
 ): Promise<BlogPostDetail> {
-  "use cache";
-
-  cacheLife({
-    revalidate: 28800,
-  });
+  const APP_URL =
+    process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
 
   const response = await fetch(
-    `${API_URL}/blog/posts/${encodeURIComponent(slug)}/`
+    `${APP_URL}/api/blog/${encodeURIComponent(slug)}`,
+    {
+      next: {
+        revalidate: 28800,
+      },
+    }
   );
 
   if (!response.ok) {
