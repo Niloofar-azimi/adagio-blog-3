@@ -2,22 +2,13 @@
 "use client";
 
 import { useForm } from "react-hook-form";
-import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-
-// 1. تعریف قوانین اعتبارسنجی
-const loginSchema = z.object({
-  phone: z
-    .string()
-    .min(1, "Phone number is required")
-    .regex(/^09\d{9}$/, "Enter a valid phone number"),
-});
-
-// 2. ساخت Type از روی Schema
-type LoginFormData = z.infer<typeof loginSchema>;
+import {
+  loginSchema,
+  type LoginFormData,
+} from "@/schemas/loginSchema";
 
 export default function LoginPage() {
-  // 3. تنظیم React Hook Form
   const {
     register,
     handleSubmit,
@@ -26,7 +17,6 @@ export default function LoginPage() {
     resolver: zodResolver(loginSchema),
   });
 
-  // 4. تابع ارسال فرم
   const onSubmit = async (data: LoginFormData) => {
     await new Promise((resolve) => setTimeout(resolve, 2000));
 
